@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #164b35;
+  --color-forest-dark: #0f3626;
+  --color-christmas: #c83e4d;
+  --color-cream: #fff8eb;
+  --color-gold: #d9b66f;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --animate-fade-up: fade-up 0.6s ease-out both;
+  --animate-pop-in: pop-in 0.25s ease-out both;
+  --animate-present: present-float 3s ease-in-out infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(circle at top, #ffffff 0%, #fff8eb 55%, #f7edd8 100%);
+  background-attachment: fixed;
+  color: #164b35;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snow-fall {
+  to {
+    transform: translate3d(24px, 110vh, 0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.gift-unwrap {
+  animation: gift-unwrap 0.6s ease-in forwards;
+}
+
+.wall-bulb {
+  animation: bulb-twinkle 1.6s ease-in-out infinite;
+}
+
+@keyframes bulb-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1.1);
+  }
+  50% {
+    opacity: 0.45;
+    filter: brightness(0.7);
+  }
+}
+
+@keyframes gift-unwrap {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  40% {
+    transform: translateY(-12px) rotate(-3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-40px) scale(1.06) rotate(4deg);
+    opacity: 0;
+  }
+}
+
+@keyframes present-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .animate-present,
+  .animate-fade-up,
+  .animate-pop-in,
+  .gift-unwrap,
+  .wall-bulb {
+    animation: none !important;
+  }
+}
