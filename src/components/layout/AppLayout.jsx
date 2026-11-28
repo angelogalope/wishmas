@@ -29,7 +29,7 @@ export function AppLayout() {
       </main>
 
       <footer className="relative z-10 py-8 text-center text-xs text-forest/60">
-        Wishmas · Share wishes, spread the magic 🎄
+        Wishmas · Share wishes, spread the magic 🎄 <br/>
         Made by Angelo Galope
       </footer>
     </div>
